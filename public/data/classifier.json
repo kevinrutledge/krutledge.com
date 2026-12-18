@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "sourceRepo": "https://github.com/kevinrutledge/job-posting-classifier",
+  "sourceDoc": "docs/experiments.md",
+  "testHardRowCount": 286,
+  "temporalHardRowCount": 1968,
+  "mcnemarPValueLabel": "p < 10⁻⁶",
+  "rollbackSeconds": 5,
+  "models": [
+    {
+      "id": "served-bundle",
+      "name": "Distilled ONNX encoder",
+      "shortMeaning": "Fine-tuned on teacher labels; served on CPU with zero PyTorch in the container.",
+      "testF1": 0.955,
+      "testCiLow": 0.934,
+      "testCiHigh": 0.973,
+      "temporalF1": 0.95,
+      "temporalCiLow": 0.941,
+      "temporalCiHigh": 0.958
+    },
+    {
+      "id": "policy-logistic",
+      "name": "Policy logistic (B-spline)",
+      "shortMeaning": "Interpretable spline over stated years required plus seniority body terms.",
+      "testF1": 0.901,
+      "testCiLow": null,
+      "testCiHigh": null,
+      "temporalF1": 0.917,
+      "temporalCiLow": null,
+      "temporalCiHigh": null
+    },
+    {
+      "id": "tfidf-logistic",
+      "name": "TF-IDF logistic baseline",
+      "shortMeaning": "Bag-of-ngrams linear baseline trained on the same duplicate-grouped splits.",
+      "testF1": 0.891,
+      "testCiLow": null,
+      "testCiHigh": null,
+      "temporalF1": 0.888,
+      "temporalCiLow": null,
+      "temporalCiHigh": null
+    },
+    {
+      "id": "title-rule",
+      "name": "Title-level rule",
+      "shortMeaning": "Filters obvious senior titles only; equals base-rate precision on hard rows.",
+      "testF1": 0.865,
+      "testCiLow": null,
+      "testCiHigh": null,
+      "temporalF1": 0.868,
+      "temporalCiLow": null,
+      "temporalCiHigh": null
+    }
+  ],
+  "yearsCurve": [
+    { "years": 0, "logOdds": 3.14, "annotation": "Reference: includes grad-degree new-grad roles" },
+    { "years": 1, "logOdds": 3.439 },
+    { "years": 2, "logOdds": 3.575, "annotation": "0→2 yr +0.44 rise from MS/PhD new-grad mix" },
+    { "years": 3, "logOdds": 3.467 },
+    { "years": 4, "logOdds": 3.035 },
+    { "years": 5, "logOdds": 2.198, "annotation": "5-year policy boundary (90.0% neutral body)" },
+    { "years": 6, "logOdds": 0.949, "annotation": "5→6 yr drop: -1.25 log-odds (bootstrap median -1.23)" },
+    { "years": 7, "logOdds": -0.399, "annotation": "Crosses 50% threshold for neutral postings" },
+    { "years": 8, "logOdds": -1.453 },
+    { "years": 9, "logOdds": -1.917, "annotation": "Lowest point before sparse upper tail (12.8%)" },
+    { "years": 10, "logOdds": -1.879 },
+    { "years": 11, "logOdds": -1.522 },
+    { "years": 12, "logOdds": -1.031, "annotation": "9→12 yr break (+0.89, median +0.87): 2/35 teacher mislabels double prob to 26.3%" }
+  ],
+  "calibration": {
+    "splitLabel": "Future temporal full-time split (jobs-2026-11-22)",
+    "rowCount": 4104,
+    "positiveCount": 1516,
+    "threshold": 0.4782,
+    "brierScore": 0.0311,
+    "ece": 0.0076,
+    "prAuc": 0.9792,
+    "bins": [
+      { "binLabel": "0-10%", "meanPredicted": 0.003, "observedRate": 0.006, "count": 2407 },
+      { "binLabel": "10-20%", "meanPredicted": 0.140, "observedRate": 0.154, "count": 39 },
+      { "binLabel": "20-30%", "meanPredicted": 0.242, "observedRate": 0.211, "count": 19 },
+      { "binLabel": "30-40%", "meanPredicted": 0.346, "observedRate": 0.294, "count": 17 },
+      { "binLabel": "40-50%", "meanPredicted": 0.456, "observedRate": 0.394, "count": 33 },
+      { "binLabel": "50-60%", "meanPredicted": 0.555, "observedRate": 0.566, "count": 53 },
+      { "binLabel": "60-70%", "meanPredicted": 0.660, "observedRate": 0.579, "count": 38 },
+      { "binLabel": "70-80%", "meanPredicted": 0.755, "observedRate": 0.889, "count": 72 },
+      { "binLabel": "80-90%", "meanPredicted": 0.857, "observedRate": 0.866, "count": 186 },
+      { "binLabel": "90-100%", "meanPredicted": 0.961, "observedRate": 0.965, "count": 1240 }
+    ]
+  }
+}

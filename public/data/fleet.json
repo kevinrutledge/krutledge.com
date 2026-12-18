@@ -1,0 +1,487 @@
+{
+  "schemaVersion": 1,
+  "sourceRepo": "https://github.com/kevinrutledge/drive-fleet-reliability",
+  "sourceDocs": [
+    "docs/detector.md",
+    "docs/hazard.md"
+  ],
+  "heldOutWindow": "Q3 2025 to Q2 2026",
+  "modelsEvaluated": 23,
+  "failuresWithin30Days": 3363,
+  "baseRatePercent": 0.18,
+  "ecodMap": 0.0892,
+  "sumMap": 0.064,
+  "smartCounters": [
+    "SMART 5 (Reallocated Sectors)",
+    "SMART 187 (Reported Uncorrectable)",
+    "SMART 188 (Command Timeout)",
+    "SMART 197 (Current Pending Sector)",
+    "SMART 198 (Offline Uncorrectable)"
+  ],
+  "hazardComparison": {
+    "modelsEvaluated": 24,
+    "observedFailures": 4599,
+    "constantAfrExpected": 4599,
+    "constantAfrDeviance": 896,
+    "weibullExpected": 5248,
+    "weibullDeviance": 948,
+    "smart9WrapThresholdHours": 78180,
+    "droppedBeforeUnwrap": 4442,
+    "droppedAfterUnwrap": 117
+  },
+  "budgets": [
+    {
+      "budgetPercent": 0.1,
+      "label": "Top 0.1%",
+      "checkpointsInspected": 3506,
+      "ecodRecall": 0.1404,
+      "ecodCiLow": 0.129,
+      "ecodCiHigh": 0.1525,
+      "sumRecall": 0.085,
+      "sumCiLow": 0.0761,
+      "sumCiHigh": 0.095
+    },
+    {
+      "budgetPercent": 0.5,
+      "label": "Top 0.5%",
+      "checkpointsInspected": 17511,
+      "ecodRecall": 0.3173,
+      "ecodCiLow": 0.3018,
+      "ecodCiHigh": 0.3332,
+      "sumRecall": 0.2218,
+      "sumCiLow": 0.2081,
+      "sumCiHigh": 0.2362
+    },
+    {
+      "budgetPercent": 1,
+      "label": "Top 1.0%",
+      "checkpointsInspected": 35032,
+      "ecodRecall": 0.4032,
+      "ecodCiLow": 0.3868,
+      "ecodCiHigh": 0.4199,
+      "sumRecall": 0.328,
+      "sumCiLow": 0.3123,
+      "sumCiHigh": 0.344
+    }
+  ],
+  "byModel": [
+    {
+      "model": "HGST HUH721212ALE600",
+      "rows": 28609,
+      "failures": 27,
+      "ecodAp": 0.1385,
+      "sumAp": 0.2158,
+      "ecodCaughtAt": [
+        7,
+        11,
+        16
+      ],
+      "sumCaughtAt": [
+        8,
+        14,
+        16
+      ]
+    },
+    {
+      "model": "HGST HUH721212ALE604",
+      "rows": 145299,
+      "failures": 259,
+      "ecodAp": 0.0687,
+      "sumAp": 0.059,
+      "ecodCaughtAt": [
+        21,
+        67,
+        99
+      ],
+      "sumCaughtAt": [
+        18,
+        62,
+        98
+      ]
+    },
+    {
+      "model": "HGST HUH721212ALN604",
+      "rows": 106882,
+      "failures": 308,
+      "ecodAp": 0.0663,
+      "sumAp": 0.057,
+      "ecodCaughtAt": [
+        15,
+        45,
+        72
+      ],
+      "sumCaughtAt": [
+        5,
+        45,
+        73
+      ]
+    },
+    {
+      "model": "HGST HUH728080ALE600",
+      "rows": 8766,
+      "failures": 33,
+      "ecodAp": 0.0052,
+      "sumAp": 0.0049,
+      "ecodCaughtAt": [
+        0,
+        0,
+        0
+      ],
+      "sumCaughtAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "model": "ST10000NM0086",
+      "rows": 10690,
+      "failures": 52,
+      "ecodAp": 0.1765,
+      "sumAp": 0.1361,
+      "ecodCaughtAt": [
+        4,
+        16,
+        18
+      ],
+      "sumCaughtAt": [
+        4,
+        10,
+        13
+      ]
+    },
+    {
+      "model": "ST12000NM0007",
+      "rows": 10775,
+      "failures": 32,
+      "ecodAp": 0.0555,
+      "sumAp": 0.0171,
+      "ecodCaughtAt": [
+        1,
+        3,
+        6
+      ],
+      "sumCaughtAt": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "model": "ST12000NM0008",
+      "rows": 204355,
+      "failures": 395,
+      "ecodAp": 0.1177,
+      "sumAp": 0.0176,
+      "ecodCaughtAt": [
+        51,
+        109,
+        159
+      ],
+      "sumCaughtAt": [
+        7,
+        21,
+        56
+      ]
+    },
+    {
+      "model": "ST12000NM001G",
+      "rows": 145056,
+      "failures": 100,
+      "ecodAp": 0.0939,
+      "sumAp": 0.0049,
+      "ecodCaughtAt": [
+        19,
+        41,
+        52
+      ],
+      "sumCaughtAt": [
+        0,
+        1,
+        10
+      ]
+    },
+    {
+      "model": "ST14000NM001G",
+      "rows": 115529,
+      "failures": 96,
+      "ecodAp": 0.1251,
+      "sumAp": 0.0046,
+      "ecodCaughtAt": [
+        24,
+        43,
+        56
+      ],
+      "sumCaughtAt": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "model": "ST14000NM0138",
+      "rows": 13684,
+      "failures": 66,
+      "ecodAp": 0.3476,
+      "sumAp": 0.201,
+      "ecodCaughtAt": [
+        10,
+        23,
+        36
+      ],
+      "sumCaughtAt": [
+        9,
+        15,
+        19
+      ]
+    },
+    {
+      "model": "ST16000NM001G",
+      "rows": 377656,
+      "failures": 150,
+      "ecodAp": 0.1466,
+      "sumAp": 0.0086,
+      "ecodCaughtAt": [
+        57,
+        95,
+        109
+      ],
+      "sumCaughtAt": [
+        4,
+        19,
+        45
+      ]
+    },
+    {
+      "model": "ST24000NM002H",
+      "rows": 90236,
+      "failures": 245,
+      "ecodAp": 0.0202,
+      "sumAp": 0.021,
+      "ecodCaughtAt": [
+        14,
+        27,
+        29
+      ],
+      "sumCaughtAt": [
+        13,
+        23,
+        29
+      ]
+    },
+    {
+      "model": "ST8000DM002",
+      "rows": 86211,
+      "failures": 78,
+      "ecodAp": 0.0286,
+      "sumAp": 0.0743,
+      "ecodCaughtAt": [
+        10,
+        15,
+        19
+      ],
+      "sumCaughtAt": [
+        7,
+        20,
+        35
+      ]
+    },
+    {
+      "model": "ST8000NM0055",
+      "rows": 144676,
+      "failures": 142,
+      "ecodAp": 0.0312,
+      "sumAp": 0.0336,
+      "ecodCaughtAt": [
+        13,
+        26,
+        38
+      ],
+      "sumCaughtAt": [
+        8,
+        33,
+        52
+      ]
+    },
+    {
+      "model": "TOSHIBA MG07ACA14TA",
+      "rows": 409273,
+      "failures": 379,
+      "ecodAp": 0.0897,
+      "sumAp": 0.0476,
+      "ecodCaughtAt": [
+        67,
+        182,
+        215
+      ],
+      "sumCaughtAt": [
+        34,
+        135,
+        207
+      ]
+    },
+    {
+      "model": "TOSHIBA MG08ACA16TA",
+      "rows": 437693,
+      "failures": 323,
+      "ecodAp": 0.0439,
+      "sumAp": 0.0392,
+      "ecodCaughtAt": [
+        37,
+        102,
+        126
+      ],
+      "sumCaughtAt": [
+        36,
+        92,
+        130
+      ]
+    },
+    {
+      "model": "TOSHIBA MG08ACA16TE",
+      "rows": 67685,
+      "failures": 53,
+      "ecodAp": 0.0892,
+      "sumAp": 0.081,
+      "ecodCaughtAt": [
+        11,
+        17,
+        22
+      ],
+      "sumCaughtAt": [
+        8,
+        19,
+        22
+      ]
+    },
+    {
+      "model": "TOSHIBA MG10ACA20TE",
+      "rows": 206699,
+      "failures": 129,
+      "ecodAp": 0.1385,
+      "sumAp": 0.1673,
+      "ecodCaughtAt": [
+        35,
+        67,
+        72
+      ],
+      "sumCaughtAt": [
+        38,
+        63,
+        72
+      ]
+    },
+    {
+      "model": "WDC WUH721414ALE6L4",
+      "rows": 94931,
+      "failures": 49,
+      "ecodAp": 0.0356,
+      "sumAp": 0.0584,
+      "ecodCaughtAt": [
+        6,
+        18,
+        26
+      ],
+      "sumCaughtAt": [
+        9,
+        23,
+        31
+      ]
+    },
+    {
+      "model": "WDC WUH721816ALE6L0",
+      "rows": 32723,
+      "failures": 81,
+      "ecodAp": 0.097,
+      "sumAp": 0.0481,
+      "ecodCaughtAt": [
+        5,
+        16,
+        21
+      ],
+      "sumCaughtAt": [
+        4,
+        11,
+        22
+      ]
+    },
+    {
+      "model": "WDC WUH721816ALE6L4",
+      "rows": 289285,
+      "failures": 216,
+      "ecodAp": 0.0281,
+      "sumAp": 0.0282,
+      "ecodCaughtAt": [
+        19,
+        60,
+        80
+      ],
+      "sumCaughtAt": [
+        18,
+        54,
+        83
+      ]
+    },
+    {
+      "model": "WDC WUH722222ALE6L4",
+      "rows": 472681,
+      "failures": 140,
+      "ecodAp": 0.0724,
+      "sumAp": 0.1401,
+      "ecodCaughtAt": [
+        45,
+        83,
+        84
+      ],
+      "sumCaughtAt": [
+        56,
+        83,
+        84
+      ]
+    },
+    {
+      "model": "WUH721816ALE6L4",
+      "rows": 3611,
+      "failures": 10,
+      "ecodAp": 0.0355,
+      "sumAp": 0.0063,
+      "ecodCaughtAt": [
+        1,
+        1,
+        1
+      ],
+      "sumCaughtAt": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "retirementByAge": [
+    {
+      "ageBucket": "< 5 yr",
+      "healthyExitSharePct": 0.6,
+      "note": "0.1% to 0.6% healthy exit share across ages under 5"
+    },
+    {
+      "ageBucket": "6 yr",
+      "healthyExitSharePct": 10.7,
+      "note": "Fleet retirement starts at age 6; failure share peaks at 6.35%"
+    },
+    {
+      "ageBucket": "7 yr",
+      "healthyExitSharePct": 16.5,
+      "note": "Retirements accelerate ahead of wear-out"
+    },
+    {
+      "ageBucket": "8 yr",
+      "healthyExitSharePct": 60.2,
+      "note": "Majority of surviving drives retired healthy"
+    },
+    {
+      "ageBucket": "9 yr",
+      "healthyExitSharePct": 95.1,
+      "note": "95.1% healthy retirement explains why Weibull over-predicted"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "krutledge-com",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Engineering hub, interactive ML/systems evaluation frontends, and technical writing for Kevin Rutledge.",
+  "author": "Kevin Rutledge",
+  "license": "MIT",
+  "scripts": {
+    "dev": "npm run generate && next dev",
+    "generate": "node --experimental-strip-types scripts/generate-artifacts.ts",
+    "build": "npm run generate && next build",
+    "test": "vitest run --exclude tests/build-output.test.ts",
+    "test:build": "vitest run tests/build-output.test.ts",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "echarts": "^5.6.0",
+    "gray-matter": "^4.0.3",
+    "katex": "^0.16.21",
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "rehype-katex": "^7.0.1",
+    "rehype-stringify": "^10.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.1",
+    "unified": "^11.0.5",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.24.0",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "eslint": "^9.24.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.29.0",
+    "vitest": "^4.1.8"
+  }
+}

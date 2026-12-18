@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "sourceRepo": "https://github.com/kevinrutledge/agent-patch-features",
+  "sourceDoc": "docs/comparison.md",
+  "totalPatches": 877,
+  "cleanPatches": 871,
+  "wrongCleanPatches": 62,
+  "baseRate": 0.071,
+  "bootstrapDraws": 2000,
+  "models": [
+    {
+      "id": "churn",
+      "name": "Churn baseline (lines added + deleted)",
+      "featureCount": 1,
+      "shortMeaning": "Simplest baseline: ranks patches strictly by total lines changed (~2x chance on every split).",
+      "splits": {
+        "grouped": { "ap": 0.142, "apLow": 0.092, "apHigh": 0.235, "diffVsChurn": null, "diffLow": null, "diffHigh": null },
+        "repo": { "ap": 0.134, "apLow": 0.083, "apHigh": 0.227, "diffVsChurn": null, "diffLow": null, "diffHigh": null },
+        "agent": { "ap": 0.139, "apLow": 0.092, "apHigh": 0.228, "diffVsChurn": null, "diffLow": null, "diffHigh": null },
+        "check68": { "ap": 0.147, "apLow": 0.097, "apHigh": 0.237, "diffVsChurn": null, "diffLow": null, "diffHigh": null }
+      }
+    },
+    {
+      "id": "diff",
+      "name": "Diff table (17 features)",
+      "featureCount": 17,
+      "shortMeaning": "Kamei diff-only change measures and created-file counts; leads point-wise, intervals cross zero.",
+      "splits": {
+        "grouped": { "ap": 0.176, "apLow": 0.116, "apHigh": 0.292, "diffVsChurn": 0.034, "diffLow": -0.026, "diffHigh": 0.107 },
+        "repo": { "ap": 0.148, "apLow": 0.093, "apHigh": 0.249, "diffVsChurn": 0.015, "diffLow": -0.055, "diffHigh": 0.092 },
+        "agent": { "ap": 0.181, "apLow": 0.108, "apHigh": 0.271, "diffVsChurn": 0.042, "diffLow": -0.026, "diffHigh": 0.104 },
+        "check68": { "ap": 0.171, "apLow": 0.109, "apHigh": 0.269, "diffVsChurn": 0.023, "diffLow": -0.047, "diffHigh": 0.100 }
+      }
+    },
+    {
+      "id": "process",
+      "name": "Trajectory process (14 features)",
+      "featureCount": 14,
+      "shortMeaning": "Agent action-sequence statistics mapped across harnesses; stays within noise of churn.",
+      "splits": {
+        "grouped": { "ap": 0.124, "apLow": 0.081, "apHigh": 0.205, "diffVsChurn": -0.018, "diffLow": -0.096, "diffHigh": 0.042 },
+        "repo": { "ap": 0.113, "apLow": 0.070, "apHigh": 0.190, "diffVsChurn": -0.021, "diffLow": -0.098, "diffHigh": 0.039 },
+        "agent": { "ap": 0.112, "apLow": 0.073, "apHigh": 0.177, "diffVsChurn": -0.027, "diffLow": -0.103, "diffHigh": 0.028 },
+        "check68": { "ap": 0.150, "apLow": 0.095, "apHigh": 0.238, "diffVsChurn": 0.003, "diffLow": -0.068, "diffHigh": 0.069 }
+      }
+    },
+    {
+      "id": "shape",
+      "name": "AST code shape (32 features)",
+      "featureCount": 32,
+      "shortMeaning": "Python AST repair patterns; degrades precision below churn at 62 positives (CI below zero).",
+      "splits": {
+        "grouped": { "ap": 0.099, "apLow": 0.065, "apHigh": 0.162, "diffVsChurn": -0.043, "diffLow": -0.106, "diffHigh": -0.003 },
+        "repo": { "ap": 0.108, "apLow": 0.067, "apHigh": 0.195, "diffVsChurn": -0.026, "diffLow": -0.090, "diffHigh": 0.036 },
+        "agent": { "ap": 0.127, "apLow": 0.080, "apHigh": 0.209, "diffVsChurn": -0.012, "diffLow": -0.069, "diffHigh": 0.041 },
+        "check68": { "ap": 0.108, "apLow": 0.072, "apHigh": 0.171, "diffVsChurn": -0.040, "diffLow": -0.095, "diffHigh": -0.004 }
+      }
+    },
+    {
+      "id": "churn-all",
+      "name": "Churn + all tables (64 features)",
+      "featureCount": 64,
+      "shortMeaning": "Clears zero only on leave-agent-out (1 of 12 combined checks), motivating more labeled patches.",
+      "splits": {
+        "grouped": { "ap": 0.147, "apLow": 0.097, "apHigh": 0.243, "diffVsChurn": 0.005, "diffLow": -0.049, "diffHigh": 0.063 },
+        "repo": { "ap": 0.134, "apLow": 0.086, "apHigh": 0.221, "diffVsChurn": 0.000, "diffLow": -0.059, "diffHigh": 0.059 },
+        "agent": { "ap": 0.200, "apLow": 0.129, "apHigh": 0.307, "diffVsChurn": 0.061, "diffLow": 0.001, "diffHigh": 0.130 },
+        "check68": { "ap": 0.144, "apLow": 0.096, "apHigh": 0.236, "diffVsChurn": -0.004, "diffLow": -0.058, "diffHigh": 0.049 }
+      }
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "sourceRepo": "https://github.com/kevinrutledge/tagmeme",
+  "profileName": "technical-demo",
+  "warmLatencyMs": 4.1,
+  "featureStats": [
+    {
+      "name": "sentence_length_mean",
+      "label": "Mean sentence length",
+      "category": "structural",
+      "unit": "words",
+      "plainMeaning": "Average words per sentence; bloated prose runs long and heavy.",
+      "pooledMean": 18.145,
+      "pooledStd": 6.2769,
+      "targetMean": 12.89,
+      "contrastMean": 23.4,
+      "cohensD": -3.3564
+    },
+    {
+      "name": "sentence_length_std",
+      "label": "Sentence length variety",
+      "category": "structural",
+      "unit": "words SD",
+      "plainMeaning": "Spread between short and long sentences; low spread reads robotic.",
+      "pooledMean": 4.3824,
+      "pooledStd": 3.8896,
+      "targetMean": 6.8583,
+      "contrastMean": 1.9064,
+      "cohensD": 1.6188
+    },
+    {
+      "name": "paragraph_length_mean",
+      "label": "Sentences per paragraph",
+      "category": "structural",
+      "unit": "sentences",
+      "plainMeaning": "Grouping of linked ideas per paragraph rather than one-sentence walls.",
+      "pooledMean": 1.6,
+      "pooledStd": 0.5676,
+      "targetMean": 2.1,
+      "contrastMean": 1.1,
+      "cohensD": 4.4721
+    },
+    {
+      "name": "logical_connective_rate",
+      "label": "Logical connectives",
+      "category": "structural",
+      "unit": "per 100 words",
+      "plainMeaning": "Explicit causal and contrastive links (because, however, although, yet).",
+      "pooledMean": 2.2985,
+      "pooledStd": 1.2072,
+      "targetMean": 1.8114,
+      "contrastMean": 2.7856,
+      "cohensD": -0.8407
+    },
+    {
+      "name": "nominalization_rate",
+      "label": "Abstract nominalizations",
+      "category": "structural",
+      "unit": "per 100 words",
+      "plainMeaning": "Abstract -tion/-ment/-ity nouns (orchestration, standardization) replacing plain verbs.",
+      "pooledMean": 19.9586,
+      "pooledStd": 19.7743,
+      "targetMean": 1.4268,
+      "contrastMean": 38.4904,
+      "cohensD": -11.3759
+    },
+    {
+      "name": "concrete_referent_rate",
+      "label": "Concrete anchors",
+      "category": "structural",
+      "unit": "per 100 words",
+      "plainMeaning": "Numbers, units, code symbols (`prefetch_count`), and named tools.",
+      "pooledMean": 8.4205,
+      "pooledStd": 9.0311,
+      "targetMean": 16.841,
+      "contrastMean": 0.0,
+      "cohensD": 9.5253
+    },
+    {
+      "name": "em_dash_rate",
+      "label": "Em dashes",
+      "category": "surface",
+      "unit": "per 100 words",
+      "plainMeaning": "Overused dramatic dashes separating clauses instead of clear structure.",
+      "pooledMean": 2.0013,
+      "pooledStd": 2.1109,
+      "targetMean": 0.0,
+      "contrastMean": 4.0026,
+      "cohensD": -49.2396
+    },
+    {
+      "name": "semicolon_rate",
+      "label": "Semicolons",
+      "category": "surface",
+      "unit": "per 100 words",
+      "plainMeaning": "Chained semicolons masking run-on abstract clauses.",
+      "pooledMean": 2.0013,
+      "pooledStd": 2.1109,
+      "targetMean": 0.0,
+      "contrastMean": 4.0026,
+      "cohensD": -49.2396
+    },
+    {
+      "name": "colon_rate",
+      "label": "Colons",
+      "category": "surface",
+      "unit": "per 100 words",
+      "plainMeaning": "Formulaic mid-sentence colons introducing generic summary clauses.",
+      "pooledMean": 2.3575,
+      "pooledStd": 1.8548,
+      "targetMean": 0.7125,
+      "contrastMean": 4.0026,
+      "cohensD": -4.712
+    },
+    {
+      "name": "expletive_opener_rate",
+      "label": "Expletive openers",
+      "category": "surface",
+      "unit": "ratio",
+      "plainMeaning": "Sentences starting with empty 'There is...' or 'It is...' scaffolding.",
+      "pooledMean": 0.4667,
+      "pooledStd": 0.5018,
+      "targetMean": 0.0,
+      "contrastMean": 0.9333,
+      "cohensD": -8.8544
+    },
+    {
+      "name": "trailing_which_rate",
+      "label": "Trailing ', which' clauses",
+      "category": "surface",
+      "unit": "ratio",
+      "plainMeaning": "Additive ', which elevates...' tail clauses tacked onto the end of sentences.",
+      "pooledMean": 0.4667,
+      "pooledStd": 0.5018,
+      "targetMean": 0.0,
+      "contrastMean": 0.9333,
+      "cohensD": -8.8544
+    }
+  ],
+  "presets": [
+    {
+      "id": "contrast",
+      "label": "Machine-style draft",
+      "summary": "Heavy nominalizations, zero concrete numbers, em dashes, semicolons, and trailing ', which' tails.",
+      "text": "There is an important principle in platform design \u2014 consolidation reduces duplication; moreover, authentication centralization strengthens compliance: automated validation improves consistency, which elevates security posture across environments.\n\nThere is a persistent challenge in enterprise coordination \u2014 fragmentation slows iteration; additionally, rationalization initiatives restore clarity: unified governance accelerates onboarding, which reinforces delivery predictability."
+    },
+    {
+      "id": "surface-only",
+      "label": "Surface-only edit (triggers referee)",
+      "summary": "Strips em dashes, semicolons, and ', which' while leaving abstract nominalizations and zero concrete anchors intact.",
+      "priorId": "contrast",
+      "text": "Consolidation reduces duplication across platform design while authentication centralization strengthens compliance and automated validation improves consistency across environments.\n\nFragmentation slows iteration in enterprise coordination while rationalization initiatives restore clarity and unified governance accelerates onboarding across organizations."
+    },
+    {
+      "id": "target",
+      "label": "Concrete technical draft",
+      "summary": "Varied sentence length, concrete numbers and symbols, and explicit cause-and-effect.",
+      "text": "Measure the baseline before tuning batch size. When we doubled `prefetch_count` from 32 to 64 on RabbitMQ, throughput rose 8%, yet worker RSS jumped from 410 MB to 1.2 GB and triggered OOM kills.\n\nSetting `prefetch_count` to 24 kept RSS below 520 MB and stayed within 2% of peak throughput."
+    }
+  ],
+  "silhouetteScore2D": 0.851,
+  "corpusPoints": [
+    {
+      "id": "target-01-cache-evictions",
+      "label": "Cache Evictions",
+      "group": "target",
+      "structuralZ": 0.928,
+      "surfaceZ": 0.829
+    },
+    {
+      "id": "target-02-migration-rollback",
+      "label": "Migration Rollback",
+      "group": "target",
+      "structuralZ": 0.607,
+      "surfaceZ": 1.005
+    },
+    {
+      "id": "target-03-parser-bottleneck",
+      "label": "Parser Bottleneck",
+      "group": "target",
+      "structuralZ": 0.531,
+      "surfaceZ": 1.005
+    },
+    {
+      "id": "target-04-sqlite-wal-race",
+      "label": "Sqlite Wal Race",
+      "group": "target",
+      "structuralZ": 1.03,
+      "surfaceZ": 1.005
+    },
+    {
+      "id": "target-05-varnish-503",
+      "label": "Varnish 503",
+      "group": "target",
+      "structuralZ": 0.761,
+      "surfaceZ": 0.798
+    },
+    {
+      "id": "contrast-01-architecture",
+      "label": "Architecture",
+      "group": "contrast",
+      "structuralZ": -1.02,
+      "surfaceZ": -0.958
+    },
+    {
+      "id": "contrast-02-modernization",
+      "label": "Modernization",
+      "group": "contrast",
+      "structuralZ": -0.224,
+      "surfaceZ": -0.765
+    },
+    {
+      "id": "contrast-03-workflows",
+      "label": "Workflows",
+      "group": "contrast",
+      "structuralZ": -0.776,
+      "surfaceZ": -0.958
+    },
+    {
+      "id": "contrast-04-methodology",
+      "label": "Methodology",
+      "group": "contrast",
+      "structuralZ": -1.047,
+      "surfaceZ": -0.958
+    },
+    {
+      "id": "contrast-05-decomposition",
+      "label": "Decomposition",
+      "group": "contrast",
+      "structuralZ": -0.79,
+      "surfaceZ": -1.005
+    }
+  ]
+}
