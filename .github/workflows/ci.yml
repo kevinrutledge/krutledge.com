@@ -17,6 +17,8 @@ jobs:
         run: npm run typecheck
       - name: Lint
         run: npm run lint
+      - name: Generate static discovery artifacts
+        run: npm run generate
       - name: Unit tests
         run: npm run test
       - name: Static production build
