@@ -41,6 +41,7 @@ export const InteractiveWidgetKindSchema = z.enum([
   "classifier",
   "tagmeme",
   "patch-eval",
+  "apothecary",
   "chocobo",
   "prfc",
   "systems-scaling",
@@ -461,6 +462,76 @@ export const PatchEvalShowcaseSchema = z.object({
 });
 
 export type PatchEvalShowcase = z.infer<typeof PatchEvalShowcaseSchema>;
+
+export const ApothecaryPolicyCategorySchema = z.enum([
+  "bound",
+  "baseline",
+  "classical",
+  "neural",
+]);
+
+export const ApothecaryPolicyResultSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  category: ApothecaryPolicyCategorySchema,
+  shortMeaning: z.string().min(1),
+  endingGold: z.number().nonnegative(),
+  endingGoldCiLow: z.number().nonnegative(),
+  endingGoldCiHigh: z.number().nonnegative(),
+  meanL1: z.number().nonnegative(),
+  s2S4L1: z.number().nonnegative(),
+  puristL1: z.number().nonnegative(),
+  flexL1: z.number().nonnegative(),
+  discoveryPct: z.number().min(0).max(100),
+  ttdTicks: z.number().nonnegative(),
+  gmroi: z.number().nonnegative(),
+  brier: z.number().min(0).max(1),
+  ece: z.number().min(0).max(1),
+  invariantsPct: z.number().min(0).max(100),
+  weeklyL1: z.array(z.number().nonnegative()).length(16),
+});
+
+export type ApothecaryPolicyResult = z.infer<typeof ApothecaryPolicyResultSchema>;
+
+export const ApothecaryWalScenarioSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  workers: z.number().int().positive(),
+  summary: z.string().min(1),
+  keyMetric: z.string().min(1),
+  sqliteBusyErrors: z.number().int().nonnegative(),
+  p95Ms: z.number().nonnegative(),
+  invariantsOk: z.boolean(),
+});
+
+export type ApothecaryWalScenario = z.infer<typeof ApothecaryWalScenarioSchema>;
+
+export const ApothecaryShowcaseSchema = z.object({
+  schemaVersion: z.literal(SHOWCASE_SCHEMA_VERSION),
+  sourceRepo: z.url(),
+  sourceDoc: z.string().min(1),
+  seeds: z.number().int().positive(),
+  seasons: z.number().int().positive(),
+  totalTicks: z.number().int().positive(),
+  startingGold: z.number().int().positive(),
+  maxActiveSkus: z.number().int().positive(),
+  policies: z.array(ApothecaryPolicyResultSchema).min(5),
+  plasticityAblation: z.object({
+    neuralNaiveS2S4L1: z.number().positive(),
+    neuralPlasticS2S4L1: z.number().positive(),
+    l1ImprovementMl: z.number().positive(),
+    goldGain: z.number().positive(),
+    discoveryGainPct: z.number().positive(),
+  }),
+  walStressScenarios: z.array(ApothecaryWalScenarioSchema).length(5),
+  syncComparison: z.object({
+    fullWritesPerSec: z.number().positive(),
+    normalWritesPerSec: z.number().positive(),
+    walFramesCheckpointed: z.number().int().positive(),
+  }),
+});
+
+export type ApothecaryShowcase = z.infer<typeof ApothecaryShowcaseSchema>;
 
 export const WritingFrontmatterSchema = z.object({
   title: z.string().min(1),

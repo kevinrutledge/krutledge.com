@@ -1,6 +1,7 @@
 "use client";
 
 import type { InteractiveWidgetKind } from "@/contracts/showcase";
+import { ApothecaryExplorer } from "./ApothecaryExplorer";
 import { ChocoboPanel } from "./ChocoboPanel";
 import { ClassifierExplorer } from "./ClassifierExplorer";
 import { FleetExplorer } from "./FleetExplorer";
@@ -24,6 +25,8 @@ export function InteractiveWidget({ widget, mode = "full" }: InteractiveWidgetPr
       return <TagmemeAnalyzer mode={mode} />;
     case "patch-eval":
       return <PatchEvalExplorer mode={mode} />;
+    case "apothecary":
+      return <ApothecaryExplorer mode={mode} />;
     case "chocobo":
       return <ChocoboPanel mode={mode} />;
     case "prfc":
