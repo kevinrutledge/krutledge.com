@@ -6,12 +6,14 @@
 
 import type * as echarts from "echarts";
 import type {
+  ApothecaryShowcase,
   ClassifierShowcase,
   FleetShowcase,
   PatchEvalShowcase,
   PatchSplitKey,
   TagmemeShowcase,
 } from "@/contracts/showcase";
+import type { ApothecaryMetricView } from "@/domains/apothecary/model";
 import {
   buildFleetClusterPoints,
   rankTopModelLifts,
@@ -2079,6 +2081,403 @@ export function buildSystemsScalingOption(
             return `${run.totalMs.toFixed(0)} ms\n(${run.commSharePct.toFixed(1)}% wait)`;
           },
         },
+      },
+    ],
+  };
+}
+
+/** Horizontal gap in gold units between an upper 95% t CI cap and its right-hand value label. */
+const APOTHECARY_GOLD_LABEL_CLEARANCE = 11000;
+
+/**
+ * Build interactive ECharts options for the rey-and-finn-apothecary 4-season
+ * online preference discovery benchmark across four panelist inspection views.
+ */
+export function buildApothecaryRaceOption(
+  palette: ChartPalette,
+  view: ApothecaryMetricView,
+  data: ApothecaryShowcase,
+  compact = false,
+): echarts.EChartsCoreOption {
+  const policies = data.policies;
+  const categories = policies.map((policy) => policy.name);
+
+  if (view === "trajectory") {
+    const weeks = Array.from({ length: 16 }, (_, idx) => `W${idx + 1}`);
+    const trackedIds: ReadonlyArray<{ id: string; color: string; type: "solid" | "dashed" }> = [
+      { id: "classical_glm_ts", color: palette.positive, type: "solid" },
+      { id: "neural_plastic", color: palette.accent, type: "solid" },
+      { id: "neural_naive", color: palette.danger, type: "dashed" },
+      { id: "analytics_heuristic", color: palette.muted, type: "dashed" },
+    ];
+    const byId = new Map(policies.map((p) => [p.id, p]));
+    const lineSeries = trackedIds
+      .map((spec) => {
+        const policy = byId.get(spec.id);
+        if (!policy) {
+          return null;
+        }
+        return {
+          name: policy.name,
+          type: "line" as const,
+          smooth: false,
+          symbolSize: compact ? 5 : 6,
+          lineStyle: { width: spec.type === "solid" ? 2.5 : 2, type: spec.type, color: spec.color },
+          itemStyle: { color: spec.color },
+          data: policy.weeklyL1,
+          markLine:
+            spec.id === "classical_glm_ts"
+              ? {
+                  silent: true,
+                  symbol: "none",
+                  lineStyle: { color: palette.gridLine, type: "dashed", width: 1.2 },
+                  label: { color: palette.muted, fontSize: 11, fontFamily: CHART_MONO_FONT },
+                  data: [
+                    { xAxis: "W5", label: { formatter: "S2 shift" } },
+                    { xAxis: "W9", label: { formatter: "S3 shift" } },
+                    { xAxis: "W13", label: { formatter: "S4 shift" } },
+                  ],
+                }
+              : undefined,
+        };
+      })
+      .filter((entry) => entry !== null);
+
+    return {
+      animationDuration: 240,
+      tooltip: {
+        trigger: "axis",
+        backgroundColor: palette.surface,
+        borderColor: palette.gridLine,
+        textStyle: { color: palette.ink, fontSize: 12 },
+      },
+      legend: {
+        top: 4,
+        left: 0,
+        textStyle: { color: palette.muted, fontSize: 12 },
+      },
+      grid: { top: compact ? 46 : 56, right: 20, bottom: 36, left: 56 },
+      xAxis: {
+        type: "category",
+        data: weeks,
+        axisLine: { lineStyle: { color: palette.gridLine } },
+        axisLabel: { color: palette.muted, fontSize: 11, fontFamily: CHART_MONO_FONT },
+      },
+      yAxis: {
+        type: "value",
+        min: 20,
+        max: 80,
+        name: "Weekly mean L1 error (ml, lower is better)",
+        nameLocation: "middle",
+        nameGap: 38,
+        nameTextStyle: { color: palette.muted, fontSize: 11 },
+        axisLabel: { color: palette.muted, fontSize: 11 },
+        splitLine: { lineStyle: { color: palette.gridLine, type: "dashed" } },
+      },
+      series: lineSeries,
+    };
+  }
+
+  if (view === "l1") {
+    return {
+      animationDuration: 240,
+      tooltip: {
+        trigger: "axis",
+        axisPointer: { type: "shadow" },
+        backgroundColor: palette.surface,
+        borderColor: palette.gridLine,
+        textStyle: { color: palette.ink, fontSize: 12 },
+      },
+      legend: {
+        top: 4,
+        left: 0,
+        data: ["Purist L1 (ml)", "Flexible L1 (ml)"],
+        textStyle: { color: palette.muted, fontSize: 12 },
+      },
+      grid: { top: compact ? 42 : 52, right: 28, bottom: 36, left: 174 },
+      xAxis: {
+        type: "value",
+        min: 0,
+        max: 70,
+        name: "Mean L1 recipe distance (ml, lower is better)",
+        nameLocation: "middle",
+        nameGap: 24,
+        nameTextStyle: { color: palette.muted, fontSize: 11 },
+        axisLabel: { color: palette.muted, fontSize: 11 },
+        splitLine: { lineStyle: { color: palette.gridLine, type: "dashed" } },
+      },
+      yAxis: {
+        type: "category",
+        inverse: true,
+        data: categories,
+        axisLine: { lineStyle: { color: palette.gridLine } },
+        axisTick: { show: false },
+        axisLabel: { color: palette.ink, fontSize: 12, fontWeight: 500 },
+      },
+      series: [
+        {
+          name: "Purist L1 (ml)",
+          type: "bar",
+          barGap: "18%",
+          barWidth: compact ? 9 : 12,
+          itemStyle: { color: palette.warning, borderRadius: [0, 3, 3, 0] },
+          data: policies.map((p) => p.puristL1),
+        },
+        {
+          name: "Flexible L1 (ml)",
+          type: "bar",
+          barWidth: compact ? 9 : 12,
+          itemStyle: { color: palette.accent, borderRadius: [0, 3, 3, 0] },
+          data: policies.map((p) => p.flexL1),
+        },
+      ],
+    };
+  }
+
+  if (view === "discovery") {
+    return {
+      animationDuration: 240,
+      tooltip: {
+        trigger: "axis",
+        axisPointer: { type: "shadow" },
+        backgroundColor: palette.surface,
+        borderColor: palette.gridLine,
+        textStyle: { color: palette.ink, fontSize: 12 },
+        formatter: (rawParams: unknown) => {
+          const list = Array.isArray(rawParams) ? rawParams : [];
+          const first = list[0] as { dataIndex?: number } | undefined;
+          const policy = first?.dataIndex !== undefined ? policies[first.dataIndex] : undefined;
+          if (!policy) {
+            return "";
+          }
+          return [
+            `<strong>${policy.name}</strong>`,
+            `<div style="margin:4px 0;color:${palette.muted}">${policy.shortMeaning}</div>`,
+            `Seasonal Discovery: <strong>${policy.discoveryPct.toFixed(1)}%</strong>`,
+            `Mean Time to Discovery: <strong>${policy.ttdTicks} ticks</strong>`,
+            `GMROI: <strong>${policy.gmroi.toFixed(2)}x</strong>`,
+          ].join("<br/>");
+        },
+      },
+      grid: { top: 20, right: 112, bottom: 36, left: 174 },
+      xAxis: {
+        type: "value",
+        min: 0,
+        max: 115,
+        name: "Seasonal class targets discovered within 20 ml L1 (%)",
+        nameLocation: "middle",
+        nameGap: 24,
+        nameTextStyle: { color: palette.muted, fontSize: 11 },
+        axisLabel: {
+          color: palette.muted,
+          fontSize: 11,
+          formatter: (val: number) => (val <= 100 ? `${val}%` : ""),
+        },
+        splitLine: { lineStyle: { color: palette.gridLine, type: "dashed" } },
+      },
+      yAxis: {
+        type: "category",
+        inverse: true,
+        data: categories,
+        axisLine: { lineStyle: { color: palette.gridLine } },
+        axisTick: { show: false },
+        axisLabel: { color: palette.ink, fontSize: 12, fontWeight: 500 },
+      },
+      series: [
+        {
+          name: "Discovery %",
+          type: "bar",
+          barWidth: compact ? 14 : 18,
+          data: policies.map((p) => ({
+            value: p.discoveryPct,
+            itemStyle: {
+              color:
+                p.id === "neural_plastic"
+                  ? palette.positive
+                  : p.id === "classical_glm_ts"
+                    ? palette.accent
+                    : p.id === "seasonal_oracle"
+                      ? hexToRgba(palette.muted, 0.55)
+                      : palette.muted,
+              borderRadius: [0, 4, 4, 0],
+            },
+          })),
+          label: {
+            show: true,
+            position: "right",
+            distance: 8,
+            color: palette.ink,
+            fontSize: 11,
+            fontWeight: 600,
+            fontFamily: CHART_MONO_FONT,
+            formatter: (raw: unknown) => {
+              const param = raw as { dataIndex?: number };
+              const policy = policies[param.dataIndex ?? 0];
+              if (!policy) {
+                return "";
+              }
+              return `${policy.discoveryPct.toFixed(1)}% (${policy.ttdTicks}t)`;
+            },
+          },
+        },
+      ],
+    };
+  }
+
+  // Default view === "gold": horizontal ending gold bars + 95% t CI whiskers + clear labels.
+  const errorBars: Array<[number, number, number]> = [];
+  const valueLabels: Array<[number, number, number, string]> = [];
+
+  policies.forEach((policy, index) => {
+    const upper = Math.max(policy.endingGold, policy.endingGoldCiHigh);
+    errorBars.push([index, policy.endingGoldCiLow, policy.endingGoldCiHigh]);
+    valueLabels.push([
+      computeClearLabelCoord(policy.endingGold, policy.endingGoldCiHigh, APOTHECARY_GOLD_LABEL_CLEARANCE),
+      index,
+      upper,
+      `${Math.round(policy.endingGold / 1000)}k g`,
+    ]);
+  });
+
+  return {
+    animationDuration: 260,
+    tooltip: {
+      trigger: "axis",
+      axisPointer: { type: "shadow" },
+      backgroundColor: palette.surface,
+      borderColor: palette.gridLine,
+      textStyle: { color: palette.ink, fontSize: 12 },
+      formatter: (rawParams: unknown) => {
+        const list = Array.isArray(rawParams) ? rawParams : [];
+        const first = list[0] as { dataIndex?: number } | undefined;
+        const policy = first?.dataIndex !== undefined ? policies[first.dataIndex] : undefined;
+        if (!policy) {
+          return "";
+        }
+        return [
+          `<strong>${policy.name}</strong>`,
+          `<div style="margin:4px 0;color:${palette.muted}">${policy.shortMeaning}</div>`,
+          `Ending Gold (5 seeds): <strong>${policy.endingGold.toLocaleString()}g</strong> [${policy.endingGoldCiLow.toLocaleString()}g, ${policy.endingGoldCiHigh.toLocaleString()}g]`,
+          `Mean L1: <strong>${policy.meanL1.toFixed(1)} ml</strong> · GMROI: <strong>${policy.gmroi.toFixed(2)}x</strong>`,
+          `GAAP Invariants: <strong>${policy.invariantsPct}%</strong>`,
+        ].join("<br/>");
+      },
+    },
+    grid: { top: 20, right: 72, bottom: 36, left: 174 },
+    xAxis: {
+      type: "value",
+      min: 0,
+      max: 500000,
+      interval: 100000,
+      name: "Ending gold across 4 seasons (5 seeds, 95% t CI)",
+      nameLocation: "middle",
+      nameGap: 24,
+      nameTextStyle: { color: palette.muted, fontSize: 11 },
+      axisLabel: {
+        color: palette.muted,
+        fontSize: 11,
+        formatter: (val: number) => (val <= 450000 ? `${Math.round(val / 1000)}k` : ""),
+      },
+      splitLine: { lineStyle: { color: palette.gridLine, type: "dashed" } },
+    },
+    yAxis: {
+      type: "category",
+      inverse: true,
+      data: categories,
+      axisLine: { lineStyle: { color: palette.gridLine } },
+      axisTick: { show: false },
+      axisLabel: { color: palette.ink, fontSize: 12, fontWeight: 500 },
+    },
+    series: [
+      {
+        name: "Ending Gold",
+        type: "bar",
+        barWidth: compact ? 14 : 18,
+        data: policies.map((p) => ({
+          value: p.endingGold,
+          itemStyle: {
+            color:
+              p.id === "classical_glm_ts"
+                ? palette.positive
+                : p.id === "neural_plastic"
+                  ? palette.accent
+                  : p.id === "neural_naive"
+                    ? palette.danger
+                    : p.id === "seasonal_oracle"
+                      ? hexToRgba(palette.muted, 0.55)
+                      : palette.muted,
+            borderRadius: [0, 4, 4, 0],
+          },
+        })),
+        label: { show: false },
+      },
+      {
+        name: "95% t CI",
+        type: "custom",
+        silent: true,
+        z: 5,
+        renderItem: (_params: unknown, api: CustomRenderApi) => {
+          const idx = Number(api.value(0));
+          const low = Number(api.value(1));
+          const high = Number(api.value(2));
+          const leftPt = api.coord([low, idx]);
+          const rightPt = api.coord([high, idx]);
+          const y = leftPt[1];
+          const cap = 4;
+
+          return {
+            type: "group",
+            children: [
+              {
+                type: "line",
+                shape: { x1: leftPt[0], y1: y, x2: rightPt[0], y2: y },
+                style: { stroke: palette.surface, lineWidth: 3.5 },
+              },
+              {
+                type: "line",
+                shape: { x1: leftPt[0], y1: y, x2: rightPt[0], y2: y },
+                style: { stroke: palette.ink, lineWidth: 1.5 },
+              },
+              {
+                type: "line",
+                shape: { x1: leftPt[0], y1: y - cap, x2: leftPt[0], y2: y + cap },
+                style: { stroke: palette.ink, lineWidth: 1.5 },
+              },
+              {
+                type: "line",
+                shape: { x1: rightPt[0], y1: y - cap, x2: rightPt[0], y2: y + cap },
+                style: { stroke: palette.ink, lineWidth: 1.5 },
+              },
+            ],
+          };
+        },
+        data: errorBars,
+      },
+      {
+        name: "Value Labels",
+        type: "custom",
+        silent: true,
+        z: 6,
+        renderItem: (_params: unknown, api: CustomRenderApi) => {
+          const labelX = Number(api.value(0));
+          const idx = Number(api.value(1));
+          const text = String(api.value(3));
+          const pt = api.coord([labelX, idx]);
+
+          return {
+            type: "text",
+            style: {
+              text,
+              x: pt[0],
+              y: pt[1],
+              fill: palette.ink,
+              font: "600 11px 'Geist Mono', ui-monospace, monospace",
+              textAlign: "left",
+              textVerticalAlign: "middle",
+            },
+          };
+        },
+        data: valueLabels,
       },
     ],
   };

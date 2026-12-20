@@ -1316,6 +1316,334 @@ const RAW_CASE_STUDIES: readonly ProjectCaseStudy[] = [
     },
   },
   {
+    slug: "rey-and-finn-apothecary",
+    title: "Rey & Finn Apothecary",
+    pillar: "ML Systems",
+    oneLineSummary:
+      "Benchmarks online bandits and continual neural nets across shifting seasons behind an integer copper GAAP SQLite WAL ledger and guarded MCP server.",
+    headlineMetric: "220,843g online profit · 0 WAL oversells",
+    metricMeaning:
+      "Laplace GLM-TS over 15 simplex RBF anchors earns 220,843g (89.63x GMROI) across four shifting seasons, while plasticity controls recover +27,026g for online neural nets at 100% GAAP invariants.",
+    stack: [
+      "Python",
+      "SQLite WAL",
+      "PyTorch",
+      "scikit-learn",
+      "FastAPI",
+      "Pydantic v2",
+      "MCP",
+      "React 19",
+    ],
+    githubUrl: "https://github.com/kevinrutledge/rey-and-finn-apothecary",
+    keySourcePath: "docs/ml-methodology.md",
+    liveAppPath: "/apps/rey-and-finn-apothecary/",
+    cliCommand:
+      "git clone https://github.com/kevinrutledge/rey-and-finn-apothecary && uv sync && uv run pytest -q",
+    featured: true,
+    interactiveWidget: "apothecary",
+    takeaway:
+      "A cold-start fantasy potion shop facing four seasonal preference shifts tests whether online ML, retail inventory control, and ACID accounting hold together under pressure. I built an integer copper SQLite WAL ledger, an embedded Medallion pipeline, a guarded stdio MCP server, and a 5-seed benchmark where 15-anchor Laplace bandits win profit while L2-Init and Shrink and Perturb rescue online neural plasticity.",
+    walkthrough: {
+      label: "One Seasonal Preference Shift Under Six-SKU Cap",
+      sample:
+        "Season 2 opens: Wizard and Cleric targets shift 40 to 120 ml on the 100 ml simplex while shelf holds 6 active SKUs and 100g seed cash.",
+      steps: [
+        "Page-Hinkley drift alarms fire on falling conversion residuals without updating on censored stockout ticks.",
+        "Shared Newsvendor (s, S) bottling halts brewing on outgoing SKUs and marks shelves down to 24g before GAAP write-off.",
+        "Laplace GLM-TS resets class posteriors over 15 barycentric RBF anchors and commits every checkout in integer copper under BEGIN IMMEDIATE.",
+      ],
+      result:
+        "Zero oversells or ledger drift across 1,344 ticks, lifting profit from 4,840g static baseline to 220,843g (89.63x GMROI).",
+    },
+    keyFormula: {
+      label: "Continual Neural Plasticity & Differentiable Simplex Ascent",
+      latex:
+        "\\begin{aligned} \\mathcal{L}_{\\text{reg}}(\\theta) &= \\mathcal{L}_{\\text{BCE}}(\\theta) + \\lambda \\lVert \\theta - \\theta_0 \\rVert_2^2 \\\\[6pt] \\theta &\\leftarrow 0.80\\,\\theta + 0.20\\,\\theta_{\\text{fresh}} \\\\[4pt] r(z) &= 100 \\cdot \\mathrm{softmax}(z) \\end{aligned}",
+      attribution:
+        "Prevents online neural networks from freezing after seasonal shifts, cutting Seasons 2 to 4 L1 recipe error by 7.53 ml and adding +27,026g over naive AdamW.",
+      symbols: [
+        "$\\theta, \\theta_0$ — current and initial network weights anchored by L2-Init regenerative penalty $\\lambda$",
+        "$\\theta_{\\text{fresh}}$ — freshly sampled weights blended on Page-Hinkley drift alarms with AdamW moment resets",
+        "$r(z)$ — valid 100 ml four-channel potion blend optimized by gradient ascent through the frozen ensemble",
+      ],
+      derivation: {
+        summary: "Show plasticity collapse diagnosis & simplex basis comparison",
+        steps: [
+          "Standard online AdamW over a FIFO replay buffer accumulates large second moments and weight norms during Season 1, degrading naive neural error to $59.16\\text{ ml}$ mean $L_1$ across Seasons 2 to 4.",
+          "Adding L2-Init ($\\lambda \\lVert \\theta - \\theta_0 \\rVert_2^2$), Shrink and Perturb ($0.80\\,\\theta + 0.20\\,\\theta_{\\text{fresh}}$) with AdamW moment resets on drift alarms, and differentiable $100 \\cdot \\mathrm{softmax}(z)$ ascent cuts Seasons 2 to 4 error to $51.63\\text{ ml}$ ($-7.53\\text{ ml}$) and achieves the fastest nonoracle discovery (218 ticks, 47.5%).",
+          "Because pure linear functions on a simplex peak only at vertices, placing 15 barycentric $L_1$-RBF anchors lets a discounted Laplace logistic bandit locate interior blends with low variance, winning cumulative profit at 220,843g and 89.63x GMROI.",
+        ],
+      },
+    },
+    technicalDetails: {
+      summary: "GAAP Copper Ledger, Medallion Contracts & MCP Guardrails",
+      items: [
+        "Stores all balances in integer copper (1 gp = 100 cp) behind append-only SQLite triggers, O(1) materialized balances, SHA-256 request payload idempotency (HTTP 409 on conflict), and BEGIN DEFERRED MVCC read snapshots.",
+        "Passes five threading.Barrier WAL storms (16 workers) with 0 oversells, 0 overdrafts, 0 torn reads, and 0 SQLITE_BUSY errors while reproducing 7 of 8 SQLITE_BUSY_SNAPSHOT conflicts on the BEGIN DEFERRED negative control.",
+        "Rebuilds Bronze, Silver (Pydantic v2 contracts routing bad rows to silver_quarantine), and watermarked Gold marts inside one BEGIN IMMEDIATE transaction with deterministic gold_sha256 reconciliation and offline stdio MCP invariant evals.",
+      ],
+    },
+    whiteboard: {
+      eyebrow: "Systems, Data & Online ML Workbench",
+      impactHeadline:
+        "Combined integer copper GAAP accounting, WAL concurrency proofs, and 4-season online ML benchmarks in one local workbench",
+      scopeSummary:
+        "5 seeds · 1,344 ticks across 4 seasons · 7 policies · 5 WAL barrier storms · 100% GAAP reconciliation",
+      situation:
+        "Most portfolio projects isolate either a toy CRUD backend or a static offline notebook, hiding the operational tension between concurrent transactions, working capital limits, inventory write-offs, and non-stationary customer drift.",
+      complication:
+        "In a cold-start potion shop capped at six active SKUs and 100g cash, concurrent checkout bursts can oversell scarce stock, capacity-filling brewing buries model gains under GAAP write-offs, and naive online neural nets lose plasticity after seasonal shifts.",
+      coreQuestion:
+        "Can one local SQLite WAL architecture enforce exact copper GAAP invariants under concurrency while measuring whether classical simplex bandits or continual neural nets adapt fastest across four seasons?",
+      scaleOrScope: "5 seeds × 1,344 ticks · 16-worker WAL barrier storms · 32 pytest suites",
+      constraints: [
+        "Commit every financial and inventory mutation in integer copper (1 gp = 100 cp) with zero oversells, zero overdrafts, and zero torn financial statements.",
+        "Start all adaptive policies blind from identical six-SKU neutral shelves, filter stockout censoring, and share one inventory controller so results reflect model quality.",
+        "Keep the local stdio MCP server read-only by default and audit opt-in price writes in SQLite with 35% step caps and restart-safe idempotency.",
+      ],
+    },
+    tradeoffs: {
+      eyebrow: "Online Policy & Architecture Tradeoffs",
+      assertionTitle:
+        "Shared Newsvendor inventory control plus 15-anchor Laplace GLM-TS beat static rules, OR analytics, and naive online neural nets on profit",
+      options: [
+        {
+          name: "Static Shelf-Filling Heuristic",
+          status: "baseline",
+          mechanism:
+            "Fixed 62g pricing, zero SKU rotations, and brewing that fills 92% of shelf capacity.",
+          upside:
+            "Requires zero learning code and maintains a 99.1% fill rate on stocked recipes.",
+          costOrRisk:
+            "Stalls at 4,840g ending gold and 4.16x GMROI because stale shelves miss shifting Purist tolerance cliffs.",
+        },
+        {
+          name: "Operations Research Analytics",
+          status: "baseline",
+          mechanism:
+            "Pure data analytics combining (s, S) bottling, clearance markdowns, GP/V hill climbing, EWMA drift, and a 27-point lattice probe.",
+          upside:
+            "Lifts ending gold 32x over static rules to 156,067g (65.60x GMROI) with 0.058 ECE and no ML libraries.",
+          costOrRisk:
+            "Discovers only 21.7% of seasonal targets (49.8 ml mean L1) because coordinate probes explore slowly.",
+        },
+        {
+          name: "Naive Online Neural Ensemble",
+          status: "rejected",
+          mechanism:
+            "PyTorch five-head entity ensemble trained online with AdamW over a uniform FIFO replay buffer and no plasticity controls.",
+          upside:
+            "Learns smooth non-linear interactions during Season 1 without manual basis functions.",
+          costOrRisk:
+            "Loses plasticity after regime shifts, degrading to 59.16 ml L1 across Seasons 2 to 4 and finishing near the OR baseline at 163,983g.",
+        },
+        {
+          name: "Discounted Laplace GLM-TS (15 RBF)",
+          status: "chosen",
+          mechanism:
+            "Per-class discounted Laplace logistic bandit over 15 barycentric L1-RBF simplex anchors with Page-Hinkley resets and shared (s, S) control.",
+          upside:
+            "Wins cumulative nonoracle profit at 220,843g (41.2 ml L1, 89.63x GMROI) while avoiding costly over-exploration.",
+          costOrRisk:
+            "Trails Plastic Neural Ensemble slightly on raw discovery speed (224 vs. 218 ticks and 40.8% vs. 47.5% discovery).",
+        },
+      ],
+      verdict:
+        "Use Laplace GLM-TS as the low-variance profit champion, keep Plastic Neural Ensemble as the high-discovery challenger (+27,026g over naive neural), and gate promotions behind Shadow Mode Brier/ECE checks.",
+    },
+    architecture: {
+      eyebrow: "Layered Local Architecture",
+      assertionTitle:
+        "Isolating integer copper accounting, Medallion contracts, online ML, and guarded MCP tools keeps every invariant testable",
+      layout: "pipeline",
+      layers: [
+        {
+          id: "ledger-wal",
+          stage: "Layer 01",
+          title: "Integer Copper GAAP & WAL Harness",
+          metric: "1 gp = 100 cp · 0 busy",
+          ioBoundary: "BEGIN IMMEDIATE writes + SHA-256 request_hash",
+          constraint:
+            "Enforces immutability triggers, O(1) balance projections, BEGIN DEFERRED MVCC read snapshots, and five threading.Barrier stress storms.",
+          sourceHint: "src/apothecary/schema.sql",
+          sourceUrl:
+            "https://github.com/kevinrutledge/rey-and-finn-apothecary/blob/main/src/apothecary/schema.sql",
+        },
+        {
+          id: "medallion",
+          stage: "Layer 02",
+          title: "Embedded SQLite Medallion",
+          metric: "gold_sha256 exact GL match",
+          ioBoundary: "Bronze events -> Pydantic Silver -> Watermarked Gold",
+          constraint:
+            "Routes malformed rows into silver_quarantine without halting rebuilds and serves caught-up GET /api/medallion reads lock-free.",
+          sourceHint: "src/apothecary/medallion.py",
+          sourceUrl:
+            "https://github.com/kevinrutledge/rey-and-finn-apothecary/blob/main/src/apothecary/medallion.py",
+        },
+        {
+          id: "online-ml",
+          stage: "Layer 03",
+          title: "Online Adaptation & Plasticity",
+          metric: "220,843g · -7.53 ml ablation",
+          ioBoundary: "PolicyContext -> Laplace GLM-TS / Plastic PyTorch",
+          constraint:
+            "Filters stockout censoring, resets on Page-Hinkley and ADWIN drift alarms, and enforces Brier/ECE gates before shadow promotion.",
+          sourceHint: "src/apothecary/ml/online_models.py",
+          sourceUrl:
+            "https://github.com/kevinrutledge/rey-and-finn-apothecary/blob/main/src/apothecary/ml/online_models.py",
+        },
+        {
+          id: "mcp-ui",
+          stage: "Layer 04",
+          title: "Guarded Stdio MCP & React UI",
+          metric: "6 read tools + audited write",
+          ioBoundary: "JSON-RPC 2.0 stdio + FastAPI factory + 6-tab UI",
+          constraint:
+            "Denies writes by default, caps --allow-writes price steps at 35% in catalog_write_audit, and opens engineering tabs above the fold.",
+          sourceHint: "src/apothecary/mcp_server.py",
+          sourceUrl:
+            "https://github.com/kevinrutledge/rey-and-finn-apothecary/blob/main/src/apothecary/mcp_server.py",
+        },
+      ],
+    },
+    evidence: {
+      eyebrow: "5-Seed Benchmarks & WAL Proofs",
+      assertionTitle:
+        "Structured simplex bandits win profit, plasticity rescues online neural nets, and WAL serialization holds zero oversells",
+      figureGuide:
+        "Switch between Ending Gold, 16-Week Drift Curve, Purist vs. Flex L1, and Discovery % below, then inspect all five WAL contention storms.",
+      cards: [
+        {
+          label: "Laplace GLM-TS Profit",
+          value: "220,843g",
+          baseline: "vs. 156,067g OR baseline",
+          meaning: "Highest nonoracle gold (95% t CI 202k to 239k) with 41.2 ml mean L1 and 89.63x GMROI.",
+        },
+        {
+          label: "Neural Plasticity Gain",
+          value: "+27,026g",
+          baseline: "vs. 163,983g naive neural",
+          meaning: "Cuts Seasons 2 to 4 L1 error by 7.53 ml and reaches fastest nonoracle discovery (218 ticks, 47.5%).",
+        },
+        {
+          label: "WAL Barrier Stress Suite",
+          value: "0 Oversells",
+          baseline: "7/8 busy on DEFERRED control",
+          meaning: "Zero oversells, zero overdrafts, zero torn reads, and zero SQLITE_BUSY across 16 concurrent workers.",
+        },
+        {
+          label: "GAAP Reconciliation",
+          value: "100% Exact",
+          baseline: "1 gp = 100 cp integer units",
+          meaning: "Every seed and policy reconciles GL, subledgers, Balance Sheet, and Direct vs. Indirect Cash Flow to the copper.",
+        },
+      ],
+    },
+    failureAudit: {
+      eyebrow: "Failure Mode & Audit Catch",
+      assertionTitle:
+        "Shelf-stuffing inventory and stale AdamW moments initially masked model quality until two targeted fixes unlocked 32x to 45x gains",
+      deltaBadge: "+151k g OR · +27k g Neural",
+      stepLabels: ["What Looked Green", "What the Audit Caught", "How It Was Fixed"],
+      whatLookedGreen:
+        "Early adaptive policies learned better recipes than the static baseline, yet ending gold stayed trapped near the static floor and online neural nets trailed simple analytics in Seasons 2 to 4.",
+      whatTheAuditCaught:
+        "Sizing brew batches to 92% of shelf capacity created 473-bottle GAAP write-offs on every SKU rotation, while unreset AdamW moments froze neural plasticity at 59.16 ml L1 after seasonal shifts.",
+      howItWasFixed:
+        "Shared Newsvendor (s, S) bottling plus 24g clearance markdowns lifted analytics_heuristic from 4,840g to 156,067g, and L2-Init + Shrink and Perturb + AdamW resets recovered +27,026g and 7.53 ml L1 for neural_plastic.",
+      honestLimit:
+        "Benchmarks run in a single-host SQLite WAL simulator rather than a live multi-node retail deployment; scaling across hosts swaps ApothecaryLedger to PostgreSQL SERIALIZABLE while preserving the same schema and idempotency contract.",
+    },
+    takeHome: {
+      assertionTitle:
+        "Engineering judgment shows up in the coupling between inventory economics, ACID invariants, and drift-aware learning",
+      points: [
+        "Inventory policy dominates raw model accuracy when rotation write-offs hit the P&L: shared (s, S) control and clearance markdowns unlocked a 32x jump before ML even ran.",
+        "Simplex geometry favors a 15-anchor L1-RBF Laplace bandit in low-sample regimes (220,843g, 89.63x GMROI), while continual plasticity controls rescue online neural nets by +27,026g and win discovery speed (218 ticks).",
+        "Negative controls belong in test suites: contrasting BEGIN IMMEDIATE against BEGIN DEFERRED (0 vs. 7 snapshot errors) proves the isolation claim rather than assuming it.",
+      ],
+      repoAccess: "public",
+    },
+    deckVisuals: {
+      beforeAfter: {
+        beforeLabel: "Static Shelf-Filling",
+        beforeValue: "4,840g",
+        beforeNote: "4.16x GMROI · fixed 62g prices · stale shelves",
+        afterLabel: "Laplace GLM-TS + (s, S)",
+        afterValue: "220,843g",
+        afterNote: "89.63x GMROI · 41.2 ml L1 · 100% GAAP invariants",
+      },
+      whiteboardNodes: [
+        { step: "01", title: "Copper GAAP WAL", anchor: "0 oversells / 0 torn reads" },
+        { step: "02", title: "SQLite Medallion", anchor: "Quarantine + gold_sha256" },
+        { step: "03", title: "Online ML Race", anchor: "GLM-TS vs Plastic PyTorch" },
+        { step: "04", title: "Guarded MCP + UI", anchor: "35% cap + 6-tab ledger" },
+      ],
+      matrixColumns: ["Ending Gold", "Drift Recovery", "Operational Risk"],
+      matrixRows: [
+        {
+          option: "Static Heuristic",
+          status: "baseline",
+          cells: [
+            { verdict: "fail", label: "4,840g (4.16x)" },
+            { verdict: "fail", label: "12.5% discovery" },
+            { verdict: "warn", label: "Zero rotation" },
+          ],
+        },
+        {
+          option: "Analytics OR Baseline",
+          status: "baseline",
+          cells: [
+            { verdict: "warn", label: "156,067g (65.6x)" },
+            { verdict: "warn", label: "21.7% (49.8 ml)" },
+            { verdict: "pass", label: "0.058 ECE, no ML" },
+          ],
+        },
+        {
+          option: "Naive Neural Net",
+          status: "rejected",
+          cells: [
+            { verdict: "warn", label: "163,983g (68.6x)" },
+            { verdict: "fail", label: "59.2 ml S2-S4" },
+            { verdict: "fail", label: "Plasticity loss" },
+          ],
+        },
+        {
+          option: "Laplace GLM-TS (15 RBF)",
+          status: "chosen",
+          cells: [
+            { verdict: "pass", label: "220,843g (89.6x)" },
+            { verdict: "pass", label: "41.2 ml L1 (40.8%)" },
+            { verdict: "pass", label: "100% invariants" },
+          ],
+        },
+      ],
+      auditSteps: [
+        {
+          label: "Initial Runs",
+          stat: "473-bottle write-offs",
+          summary: "Capacity-filling brewing buried model lift under obsolete SKU losses.",
+        },
+        {
+          label: "Plasticity Collapse",
+          stat: "59.16 ml S2-S4 L1",
+          summary: "Stale AdamW moments froze naive neural nets after seasonal shifts.",
+        },
+        {
+          label: "Dual Fix",
+          stat: "+151k OR / +27k NN",
+          summary: "Shared (s, S) + clearance and L2-Init + Shrink and Perturb unlocked gains.",
+        },
+      ],
+      takeawayTiles: [
+        { stat: "220,843g", label: "Laplace GLM-TS Profit", caption: "15 simplex RBF anchors win 89.63x GMROI" },
+        { stat: "+27,026g", label: "Plasticity Recovery", caption: "-7.53 ml S2-S4 L1 and fastest 218-tick discovery" },
+        { stat: "0 Busy / 0 Torn", label: "WAL Barrier Harness", caption: "100% exact copper GAAP across 16 workers" },
+      ],
+    },
+  },
+  {
     slug: "ffxiv-chocobo-racing-calculator",
     title: "FFXIV Chocobo Racing Markov Optimizer",
     pillar: "Full-Stack",
@@ -1643,7 +1971,7 @@ const RAW_CASE_STUDIES: readonly ProjectCaseStudy[] = [
     githubUrl: "https://github.com/hack4impact-calpoly/prfc-outreach",
     keySourcePath: "prisma/schema.prisma",
     cliCommand: "gh repo view hack4impact-calpoly/prfc-outreach --web",
-    featured: true,
+    featured: false,
     interactiveWidget: "prfc",
     takeaway:
       "Our 12-student Hack4Impact team had to unify referrals, events, and email blasts for about 400 co-op owners without rewriting their legacy PHP and MariaDB 5.5 portal or adding monthly hosting bills. We kept member contact rows strictly on their server, fixed a live 307 cross-site cookie drop with 303 See Other, and queued email overflow past Brevo's 300/day free cap.",

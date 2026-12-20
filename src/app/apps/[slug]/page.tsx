@@ -14,6 +14,8 @@ const APP_DESCRIPTIONS: Record<string, string> = {
     "Browser port scoring 11 of tagmeme's 14 structural and punctuation features in milliseconds with no LLM calls (the Python/spaCy CLI and MCP engine add 3 dependency parse features). Select Surface-only edit to trigger the anti-gaming referee live.",
   "agent-patch-features":
     "Switch across issue-grouped, leave one repository out, leave one agent out, and 68-positive sensitivity splits to inspect paired 95% bootstrap intervals against simple patch churn.",
+  "rey-and-finn-apothecary":
+    "Explore the 5-seed online preference discovery race across four shifting seasons, inspect the neural plasticity ablation over 16 weeks, and audit all five SQLite WAL concurrency storms.",
 };
 
 export function generateStaticParams(): Array<{ slug: string }> {
