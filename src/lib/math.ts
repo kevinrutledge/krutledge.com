@@ -32,8 +32,10 @@ export function renderLatexToHtml(latex: string, displayMode = true): string {
  */
 export function renderInlineMathText(text: string): string {
   const segments: string[] = [];
+  // Require a full numeric token before matching literal currency so decimal or
+  // comma-grouped inline LaTeX like $0.80\,\theta$ cannot backtrack to $0 before '.'.
   const pattern =
-    /(\$\d+(?:,\d{3})*(?:\.\d+)?(?=[.,;:)\]/?!]|$|\/|[kKmMbB]\b|\s+(?![\\×=<>+\-*/^_])))|\$([^$\n]+?)\$/g;
+    /(\$\d+(?:,\d{3})*(?:\.\d+)?(?![.,]\d|\d)(?=[.,;:)\]/?!]|$|\/|[kKmMbB]\b|\s+(?![\\×=<>+\-*/^_])))|\$([^$\n]+?)\$/g;
   let cursor = 0;
 
   for (const match of text.matchAll(pattern)) {

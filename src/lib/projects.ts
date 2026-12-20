@@ -1369,8 +1369,8 @@ const RAW_CASE_STUDIES: readonly ProjectCaseStudy[] = [
       derivation: {
         summary: "Show plasticity collapse diagnosis & simplex basis comparison",
         steps: [
-          "Standard online AdamW over a FIFO replay buffer accumulates large second moments and weight norms during Season 1, degrading naive neural error to $59.16\\text{ ml}$ mean $L_1$ across Seasons 2 to 4.",
-          "Adding L2-Init ($\\lambda \\lVert \\theta - \\theta_0 \\rVert_2^2$), Shrink and Perturb ($0.80\\,\\theta + 0.20\\,\\theta_{\\text{fresh}}$) with AdamW moment resets on drift alarms, and differentiable $100 \\cdot \\mathrm{softmax}(z)$ ascent cuts Seasons 2 to 4 error to $51.63\\text{ ml}$ ($-7.53\\text{ ml}$) and achieves the fastest nonoracle discovery (218 ticks, 47.5%).",
+          "Standard online AdamW over a FIFO replay buffer accumulates large second moments and weight norms during Season 1, degrading naive neural error to 59.16 ml mean $L_1$ across Seasons 2 to 4.",
+          "Adding L2-Init ($\\lambda \\lVert \\theta - \\theta_0 \\rVert_2^2$), Shrink and Perturb ($0.80\\,\\theta + 0.20\\,\\theta_{\\text{fresh}}$) with AdamW moment resets on drift alarms, and differentiable $100 \\cdot \\mathrm{softmax}(z)$ ascent cuts Seasons 2 to 4 error to 51.63 ml (-7.53 ml) and achieves the fastest nonoracle discovery (218 ticks, 47.5%).",
           "Because pure linear functions on a simplex peak only at vertices, placing 15 barycentric $L_1$-RBF anchors lets a discounted Laplace logistic bandit locate interior blends with low variance, winning cumulative profit at 220,843g and 89.63x GMROI.",
         ],
       },
