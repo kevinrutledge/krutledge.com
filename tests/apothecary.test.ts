@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   APOTHECARY_DATA,
@@ -68,5 +70,31 @@ describe("rey-and-finn-apothecary showcase contract, metrics, and charts", () =>
     expect(ALL_PROJECTS.length).toBeGreaterThanOrEqual(8);
     expect(FEATURED_PROJECTS).toHaveLength(6);
     expect(getProjectBySlug("prfc-outreach")?.featured).toBe(false);
+  });
+
+  it("separates the WAL concurrency master-detail proof from the dedicated dispensary preview card", () => {
+    const source = fs.readFileSync(
+      path.join(process.cwd(), "src", "components", "ApothecaryExplorer.tsx"),
+      "utf8",
+    );
+
+    // Every WAL stress scenario must define visual outcome segments and a plain business guard.
+    for (const scenario of APOTHECARY_DATA.walStressScenarios) {
+      expect(source, `Missing scenario presentation metadata for ${scenario.id}`).toContain(
+        `${scenario.id}:`,
+      );
+    }
+
+    expect(source).toContain("Business Guard");
+    expect(source).toContain("SQLite Mechanism");
+
+    // The static shop floor figure must live in its own section after the WAL concurrency section.
+    const walSectionStart = source.indexOf("SQLite WAL Concurrency Harness");
+    const figureIndex = source.indexOf("/images/apothecary-shop-floor.png");
+    expect(walSectionStart).toBeGreaterThan(-1);
+    expect(figureIndex).toBeGreaterThan(walSectionStart);
+    const betweenWalAndFigure = source.slice(walSectionStart, figureIndex);
+    expect(betweenWalAndFigure).toContain("</section>");
+    expect(betweenWalAndFigure).toContain("<section");
   });
 });

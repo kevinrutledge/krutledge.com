@@ -180,4 +180,35 @@ describe("site identity single source of truth and copy quality audit", () => {
       ).toBeLessThanOrEqual(2);
     }
   });
+
+  it("keeps figure captions focused on substance and story rather than image encoding specs", () => {
+    const componentDir = path.join(ROOT, "src", "components");
+    const tsxFiles = fs
+      .readdirSync(componentDir)
+      .filter((name) => name.endsWith(".tsx"))
+      .map((name) => path.join("src", "components", name));
+
+    const encodingSpecPatterns: readonly RegExp[] = [
+      /\bPNG-?8\b/i,
+      /\bPNG-?24\b/i,
+      /\blossless indexed\b/i,
+      /\b(?:WebP|JPEG|AVIF)\b/i,
+      /\bbit[- ]depth\b/i,
+    ];
+
+    for (const file of tsxFiles) {
+      const content = readText(file);
+      const captions = [...content.matchAll(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/g)].map(
+        (match) => match[1]!.replace(/\s+/g, " ").trim(),
+      );
+      for (const caption of captions) {
+        for (const pattern of encodingSpecPatterns) {
+          expect(
+            caption,
+            `${file} figcaption leaks raw asset encoding spec (${pattern}): ${caption}`,
+          ).not.toMatch(pattern);
+        }
+      }
+    }
+  });
 });
