@@ -80,11 +80,65 @@ describe("static export build integrity (out/)", () => {
     );
 
     const broken: string[] = [];
+    const swallowedProseInTex = /\b[a-z]{3,}\s+[a-z]{3,}\s+[a-z]{3,}\b/;
+    const rawLatexOutsideKatex = /\\(?:theta|mathrm|lVert|rVert|cdot|lambda|sum|frac|sigma|Delta)\b/;
+
     for (const htmlFile of htmlFiles) {
       const html = fs.readFileSync(htmlFile, "utf8");
       expect(html, `KaTeX error span in ${htmlFile}`).not.toContain("katex-error");
       expect(html, `Localhost leak in ${htmlFile}`).not.toContain("http://localhost");
       expect(html, `Stale /explore/ link in ${htmlFile}`).not.toContain('href="/explore/');
+
+      for (const texMatch of html.matchAll(
+        /<annotation encoding="application\/x-tex">([\s\S]*?)<\/annotation>/g,
+      )) {
+        const texWithoutTextMacros = texMatch[1]!.replace(/\\text\{[^}]*\}/g, "");
+        expect(
+          texWithoutTextMacros,
+          `Swallowed English prose inside KaTeX math in ${htmlFile}: ${texMatch[1]}`,
+        ).not.toMatch(swallowedProseInTex);
+      }
+
+      const mainMatch = html.match(/<main[\s\S]*?<\/main>/);
+      if (mainMatch) {
+        let visibleMain = "";
+        let cursor = 0;
+        const mainHtml = mainMatch[0];
+        while (cursor < mainHtml.length) {
+          const katexStart = mainHtml.indexOf('<span class="katex', cursor);
+          if (katexStart === -1) {
+            visibleMain += mainHtml.slice(cursor);
+            break;
+          }
+          visibleMain += mainHtml.slice(cursor, katexStart);
+          let depth = 0;
+          let pos = katexStart;
+          while (pos < mainHtml.length) {
+            const nextOpen = mainHtml.indexOf("<span", pos);
+            const nextClose = mainHtml.indexOf("</span>", pos);
+            if (nextClose === -1) {
+              pos = mainHtml.length;
+              break;
+            }
+            if (nextOpen !== -1 && nextOpen < nextClose) {
+              depth += 1;
+              pos = nextOpen + 5;
+            } else {
+              depth -= 1;
+              pos = nextClose + 7;
+              if (depth === 0) {
+                break;
+              }
+            }
+          }
+          cursor = pos;
+        }
+        const withoutCode = visibleMain.replace(/<code[\s\S]*?<\/code>/g, "");
+        expect(
+          withoutCode,
+          `Leaked raw LaTeX outside KaTeX in ${htmlFile}`,
+        ).not.toMatch(rawLatexOutsideKatex);
+      }
 
       for (const match of html.matchAll(/href="(\/[^"#?]*)"/g)) {
         const href = match[1]!;
