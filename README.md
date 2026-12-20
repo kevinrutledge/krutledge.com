@@ -15,9 +15,9 @@ Static engineering hub, interactive ML/systems evaluation apps, slide decks, and
 | --- | --- |
 | `/` | Overview with live `HeroPreview`, featured case studies, M.S. CS research, and recent writing |
 | `/projects/` & `/projects/[slug]/` | Engineering case studies with trade-offs, architecture, interactive evidence, failure audit, and 6-slide deck (`P` or `?present=1`) |
-| `/apps/` & `/apps/[slug]/` | Browser apps (`drive-fleet-reliability`, `job-posting-classifier`, `tagmeme`, `agent-patch-features`) plus external live-app link (`ffxiv-chocobo-racing-calculator`) |
-| `/writing/`, `/writing/[slug]/`, `/notes/` & `/notes/[slug]/` | Technical essays and field notes with route-scoped KaTeX math |
-| `/privacy/` & `/terms/` | Plain-language privacy disclosures and content/code licensing terms |
+| `/apps/` & `/apps/[slug]/` | Browser apps (`drive-fleet-reliability`, `job-posting-classifier`, `tagmeme`, `agent-patch-features`, `rey-and-finn-apothecary`) plus external live app link (`ffxiv-chocobo-racing-calculator`) |
+| `/writing/`, `/writing/[slug]/`, `/notes/` & `/notes/[slug]/` | Technical essays and field notes with KaTeX math scoped per route |
+| `/privacy/` & `/terms/` | Plain language privacy disclosures and content/code licensing terms |
 
 ## Deployment Notes (Cloudflare Pages)
 
