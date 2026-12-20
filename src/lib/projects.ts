@@ -1323,7 +1323,7 @@ const RAW_CASE_STUDIES: readonly ProjectCaseStudy[] = [
       "Benchmarks online bandits and continual neural nets across shifting seasons behind an integer copper GAAP SQLite WAL ledger and guarded MCP server.",
     headlineMetric: "220,843g online profit · 0 WAL oversells",
     metricMeaning:
-      "Laplace GLM-TS over 15 simplex RBF anchors earns 220,843g (89.63x GMROI) across four shifting seasons, while plasticity controls recover +27,026g for online neural nets at 100% GAAP invariants.",
+      "Laplace GLM-TS over 15 simplex radial basis anchors earns 220,843g (89.63x gross margin return on inventory) across four shifting seasons, while plasticity controls recover +27,026g for online neural nets at 100% GAAP invariants.",
     stack: [
       "Python",
       "SQLite WAL",
@@ -1342,18 +1342,18 @@ const RAW_CASE_STUDIES: readonly ProjectCaseStudy[] = [
     featured: true,
     interactiveWidget: "apothecary",
     takeaway:
-      "A cold-start fantasy potion shop facing four seasonal preference shifts tests whether online ML, retail inventory control, and ACID accounting hold together under pressure. I built an integer copper SQLite WAL ledger, an embedded Medallion pipeline, a guarded stdio MCP server, and a 5-seed benchmark where 15-anchor Laplace bandits win profit while L2-Init and Shrink and Perturb rescue online neural plasticity.",
+      "A fantasy potion shop starting blind across four seasonal preference shifts tests whether online ML, retail inventory control, and ACID accounting hold together under pressure. I built an integer copper SQLite WAL ledger, an embedded Medallion pipeline, a guarded stdio MCP server, and a benchmark across five seeds where Laplace bandits over 15 radial basis anchors win profit while L2-Init and Shrink and Perturb rescue online neural plasticity.",
     walkthrough: {
-      label: "One Seasonal Preference Shift Under Six-SKU Cap",
+      label: "One Seasonal Preference Shift Under a Six SKU Cap",
       sample:
-        "Season 2 opens: Wizard and Cleric targets shift 40 to 120 ml on the 100 ml simplex while shelf holds 6 active SKUs and 100g seed cash.",
+        "Season 2 opens: Wizard and Cleric targets shift 40 to 120 ml on the 100 ml simplex while the shelf holds 6 active SKUs and 100g seed cash.",
       steps: [
         "Page-Hinkley drift alarms fire on falling conversion residuals without updating on censored stockout ticks.",
         "Shared Newsvendor (s, S) bottling halts brewing on outgoing SKUs and marks shelves down to 24g before GAAP write-off.",
-        "Laplace GLM-TS resets class posteriors over 15 barycentric RBF anchors and commits every checkout in integer copper under BEGIN IMMEDIATE.",
+        "Laplace GLM-TS resets class posteriors over 15 barycentric radial basis anchors and commits every checkout in integer copper under BEGIN IMMEDIATE.",
       ],
       result:
-        "Zero oversells or ledger drift across 1,344 ticks, lifting profit from 4,840g static baseline to 220,843g (89.63x GMROI).",
+        "Zero oversells or ledger drift across 1,344 ticks, lifting profit from 4,840g on the static baseline to 220,843g (89.63x gross margin return on inventory).",
     },
     keyFormula: {
       label: "Continual Neural Plasticity & Differentiable Simplex Ascent",
@@ -1386,44 +1386,44 @@ const RAW_CASE_STUDIES: readonly ProjectCaseStudy[] = [
     whiteboard: {
       eyebrow: "Systems, Data & Online ML Workbench",
       impactHeadline:
-        "Combined integer copper GAAP accounting, WAL concurrency proofs, and 4-season online ML benchmarks in one local workbench",
+        "Combined integer copper GAAP accounting, WAL concurrency proofs, and online ML benchmarks across four seasons in one local workbench",
       scopeSummary:
         "5 seeds · 1,344 ticks across 4 seasons · 7 policies · 5 WAL barrier storms · 100% GAAP reconciliation",
       situation:
         "Most portfolio projects isolate either a toy CRUD backend or a static offline notebook, hiding the operational tension between concurrent transactions, working capital limits, inventory write-offs, and non-stationary customer drift.",
       complication:
-        "In a cold-start potion shop capped at six active SKUs and 100g cash, concurrent checkout bursts can oversell scarce stock, capacity-filling brewing buries model gains under GAAP write-offs, and naive online neural nets lose plasticity after seasonal shifts.",
+        "In a potion shop starting blind with six active SKUs and 100g cash, concurrent checkout bursts can oversell scarce stock, brewing that fills shelf capacity buries model gains under GAAP write-offs, and naive online neural nets lose plasticity after seasonal shifts.",
       coreQuestion:
         "Can one local SQLite WAL architecture enforce exact copper GAAP invariants under concurrency while measuring whether classical simplex bandits or continual neural nets adapt fastest across four seasons?",
-      scaleOrScope: "5 seeds × 1,344 ticks · 16-worker WAL barrier storms · 32 pytest suites",
+      scaleOrScope: "5 seeds × 1,344 ticks · WAL barrier storms with 16 workers · 32 pytest suites",
       constraints: [
         "Commit every financial and inventory mutation in integer copper (1 gp = 100 cp) with zero oversells, zero overdrafts, and zero torn financial statements.",
-        "Start all adaptive policies blind from identical six-SKU neutral shelves, filter stockout censoring, and share one inventory controller so results reflect model quality.",
-        "Keep the local stdio MCP server read-only by default and audit opt-in price writes in SQLite with 35% step caps and restart-safe idempotency.",
+        "Start all adaptive policies blind from identical neutral shelves of six SKUs, filter stockout censoring, and share one inventory controller so results reflect model quality.",
+        "Keep the local stdio MCP server read-only by default and audit opt-in price writes in SQLite with 35% step caps and idempotency that survives restarts.",
       ],
     },
     tradeoffs: {
       eyebrow: "Online Policy & Architecture Tradeoffs",
       assertionTitle:
-        "Shared Newsvendor inventory control plus 15-anchor Laplace GLM-TS beat static rules, OR analytics, and naive online neural nets on profit",
+        "Shared Newsvendor inventory control plus Laplace GLM-TS over 15 anchors beat static rules, Operations Research analytics, and naive online neural nets on profit",
       options: [
         {
-          name: "Static Shelf-Filling Heuristic",
+          name: "Static Capacity Heuristic",
           status: "baseline",
           mechanism:
             "Fixed 62g pricing, zero SKU rotations, and brewing that fills 92% of shelf capacity.",
           upside:
             "Requires zero learning code and maintains a 99.1% fill rate on stocked recipes.",
           costOrRisk:
-            "Stalls at 4,840g ending gold and 4.16x GMROI because stale shelves miss shifting Purist tolerance cliffs.",
+            "Stalls at 4,840g ending gold and 4.16x gross margin return on inventory because stale shelves miss shifting Purist tolerance cliffs.",
         },
         {
           name: "Operations Research Analytics",
           status: "baseline",
           mechanism:
-            "Pure data analytics combining (s, S) bottling, clearance markdowns, GP/V hill climbing, EWMA drift, and a 27-point lattice probe.",
+            "Pure data analytics combining (s, S) bottling, clearance markdowns, hill climbing on gross profit per visit, moving averages for drift, and a 27-point lattice probe.",
           upside:
-            "Lifts ending gold 32x over static rules to 156,067g (65.60x GMROI) with 0.058 ECE and no ML libraries.",
+            "Lifts ending gold 32x over static rules to 156,067g (65.60x GMROI) with 0.058 Expected Calibration Error and no ML libraries.",
           costOrRisk:
             "Discovers only 21.7% of seasonal targets (49.8 ml mean L1) because coordinate probes explore slowly.",
         },
@@ -1508,11 +1508,11 @@ const RAW_CASE_STUDIES: readonly ProjectCaseStudy[] = [
       ],
     },
     evidence: {
-      eyebrow: "5-Seed Benchmarks & WAL Proofs",
+      eyebrow: "Benchmarks Across 5 Seeds & WAL Proofs",
       assertionTitle:
         "Structured simplex bandits win profit, plasticity rescues online neural nets, and WAL serialization holds zero oversells",
       figureGuide:
-        "Switch between Ending Gold, 16-Week Drift Curve, Purist vs. Flex L1, and Discovery % below, then inspect all five WAL contention storms.",
+        "Switch between Ending Gold, Drift Over 16 Weeks, Purist vs. Flex L1, and Discovery % below, then inspect all five WAL contention storms.",
       cards: [
         {
           label: "Laplace GLM-TS Profit",
@@ -1543,31 +1543,31 @@ const RAW_CASE_STUDIES: readonly ProjectCaseStudy[] = [
     failureAudit: {
       eyebrow: "Failure Mode & Audit Catch",
       assertionTitle:
-        "Shelf-stuffing inventory and stale AdamW moments initially masked model quality until two targeted fixes unlocked 32x to 45x gains",
+        "Brewing to full shelf capacity and stale AdamW moments initially masked model quality until two targeted fixes unlocked 32x to 45x gains",
       deltaBadge: "+151k g OR · +27k g Neural",
       stepLabels: ["What Looked Green", "What the Audit Caught", "How It Was Fixed"],
       whatLookedGreen:
         "Early adaptive policies learned better recipes than the static baseline, yet ending gold stayed trapped near the static floor and online neural nets trailed simple analytics in Seasons 2 to 4.",
       whatTheAuditCaught:
-        "Sizing brew batches to 92% of shelf capacity created 473-bottle GAAP write-offs on every SKU rotation, while unreset AdamW moments froze neural plasticity at 59.16 ml L1 after seasonal shifts.",
+        "Sizing brew batches to 92% of shelf capacity created 473 bottle GAAP write-offs on every SKU rotation, while unreset AdamW moments froze neural plasticity at 59.16 ml L1 after seasonal shifts.",
       howItWasFixed:
         "Shared Newsvendor (s, S) bottling plus 24g clearance markdowns lifted analytics_heuristic from 4,840g to 156,067g, and L2-Init + Shrink and Perturb + AdamW resets recovered +27,026g and 7.53 ml L1 for neural_plastic.",
       honestLimit:
-        "Benchmarks run in a single-host SQLite WAL simulator rather than a live multi-node retail deployment; scaling across hosts swaps ApothecaryLedger to PostgreSQL SERIALIZABLE while preserving the same schema and idempotency contract.",
+        "Benchmarks run in a single-host SQLite WAL simulator rather than a live multi-node retail deployment. Scaling across hosts swaps ApothecaryLedger to PostgreSQL SERIALIZABLE while preserving the same schema and idempotency contract.",
     },
     takeHome: {
       assertionTitle:
-        "Engineering judgment shows up in the coupling between inventory economics, ACID invariants, and drift-aware learning",
+        "Engineering judgment shows up in the coupling between inventory economics, ACID invariants, and learning that adapts to drift",
       points: [
-        "Inventory policy dominates raw model accuracy when rotation write-offs hit the P&L: shared (s, S) control and clearance markdowns unlocked a 32x jump before ML even ran.",
-        "Simplex geometry favors a 15-anchor L1-RBF Laplace bandit in low-sample regimes (220,843g, 89.63x GMROI), while continual plasticity controls rescue online neural nets by +27,026g and win discovery speed (218 ticks).",
+        "Inventory policy dominates raw model accuracy when rotation write-offs hit the income statement: shared (s, S) control and clearance markdowns unlocked a 32x jump before ML even ran.",
+        "Simplex geometry favors a Laplace bandit over 15 radial basis anchors when samples per season are scarce (220,843g, 89.63x GMROI), while continual plasticity controls rescue online neural nets by +27,026g and win discovery speed (218 ticks).",
         "Negative controls belong in test suites: contrasting BEGIN IMMEDIATE against BEGIN DEFERRED (0 vs. 7 snapshot errors) proves the isolation claim rather than assuming it.",
       ],
       repoAccess: "public",
     },
     deckVisuals: {
       beforeAfter: {
-        beforeLabel: "Static Shelf-Filling",
+        beforeLabel: "Static Capacity Fill",
         beforeValue: "4,840g",
         beforeNote: "4.16x GMROI · fixed 62g prices · stale shelves",
         afterLabel: "Laplace GLM-TS + (s, S)",
@@ -1622,8 +1622,8 @@ const RAW_CASE_STUDIES: readonly ProjectCaseStudy[] = [
       auditSteps: [
         {
           label: "Initial Runs",
-          stat: "473-bottle write-offs",
-          summary: "Capacity-filling brewing buried model lift under obsolete SKU losses.",
+          stat: "473 bottle write-offs",
+          summary: "Brewing to shelf capacity buried model lift under obsolete SKU losses.",
         },
         {
           label: "Plasticity Collapse",

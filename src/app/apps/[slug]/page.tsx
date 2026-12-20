@@ -15,7 +15,7 @@ const APP_DESCRIPTIONS: Record<string, string> = {
   "agent-patch-features":
     "Switch across issue-grouped, leave one repository out, leave one agent out, and 68-positive sensitivity splits to inspect paired 95% bootstrap intervals against simple patch churn.",
   "rey-and-finn-apothecary":
-    "Explore the 5-seed online preference discovery race across four shifting seasons, inspect the neural plasticity ablation over 16 weeks, and audit all five SQLite WAL concurrency storms.",
+    "Explore the online preference discovery race across four shifting seasons and five seeds, inspect the neural plasticity ablation over 16 weeks, and audit all five SQLite WAL concurrency storms.",
 };
 
 export function generateStaticParams(): Array<{ slug: string }> {

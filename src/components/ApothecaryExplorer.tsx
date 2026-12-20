@@ -12,9 +12,9 @@ import { EChartCanvas, type ChartPalette } from "./EChartCanvas";
 
 const VIEW_TABS: ReadonlyArray<{ key: ApothecaryMetricView; label: string }> = [
   { key: "gold", label: "Ending Gold (95% CI)" },
-  { key: "trajectory", label: "16-Week Drift Curve" },
+  { key: "trajectory", label: "Drift Over 16 Weeks" },
   { key: "l1", label: "Purist vs. Flex L1" },
-  { key: "discovery", label: "Discovery % & TTD" },
+  { key: "discovery", label: "Discovery % & Speed" },
 ];
 
 interface ApothecaryExplorerProps {
@@ -149,7 +149,7 @@ export function ApothecaryExplorer({ mode = "full" }: ApothecaryExplorerProps) {
           buildOption={buildOption}
           height={isDeck ? 215 : 295}
           minWidth={540}
-          ariaLabel="Interactive 4-season online preference discovery benchmark comparing heuristic, classical ML, continual neural networks, and seasonal oracle policies"
+          ariaLabel="Interactive online preference discovery benchmark across four seasons comparing heuristic, classical ML, continual neural networks, and seasonal oracle policies"
         />
 
         {!isDeck && (

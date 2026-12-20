@@ -112,6 +112,7 @@ describe("site identity single source of truth and copy quality audit", () => {
     const proseTargets = [
       "src/app/page.tsx",
       "src/app/apps/[slug]/page.tsx",
+      "src/components/ApothecaryExplorer.tsx",
       "src/lib/projects.ts",
       ...markdownFiles,
     ];
@@ -120,6 +121,7 @@ describe("site identity single source of truth and copy quality audit", () => {
       /\bzero-(?:PyTorch|backend|DOM|error|noise|variance|LLM|cost)\b/i,
       /\b(?:rank-0|Grade-3|Rank-50|age-[0-9]+|iter-0)\b/i,
       /\b(?:gold-timed-out|100-billion-state|once-per-issue|contrast-to-target|away-from-target|leave-one-repo(?:sitory)?-out|leave-one-agent-out|structural-vs-surface|divisible-by-15|11-to-15-year|power-on-hour|point-of-no-return|1-to-1|before-and-after)\b/i,
+      /\b(?:Zod-validated|content-hashed|restart-safe|demand-sized|drift-aware|shelf-filling|capacity-filling|cold-start|built-output|pixel-art|15-anchor|16-worker|5-scenario|4-season|5-seed|16-Week)\b/i,
       /\b(?:per-model parameter-free|parameter-free per-model|slot-aware online|lock-serialized|body-gated|cost-modeled|self-terminating)\b/i,
     ];
 
